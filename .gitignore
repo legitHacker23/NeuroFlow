@@ -1,0 +1,23 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+**/.env
+
+# Local datastores
+*.db
+*.db-wal
+*.db-shm
+
+# Jac build / runtime artifacts
+.jac/
+**/.jac/
+*.jir
+__jac_gen__/
+.jac_gen/
+
+# OS
+.DS_Store
