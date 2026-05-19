@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NeuroFlow</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- ============ VIEW 1 — IDLE ============ -->
+      <section class="view is-active" id="view-idle">
+        <header class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+              <path
+                d="M4 14c2.5 0 2.5-8 5-8s2.5 12 5 12 2.5-8 5-8"
+                stroke="#4F8EF7"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span class="brand-name">Neuro<span>Flow</span></span>
+        </header>
+
+        <div class="idle-hero">
+          <div class="pulse-ring" aria-hidden="true">
+            <span class="pulse-core"></span>
+          </div>
+          <button class="btn btn-primary btn-lg" id="btn-start">
+            Start Session
+          </button>
+          <p class="muted">We'll watch your back while you browse</p>
+        </div>
+      </section>
+
+      <!-- ============ VIEW 2 — ACTIVE ============ -->
+      <section class="view" id="view-active">
+        <header class="brand brand-sm">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="brand-name">Session Active</span>
+        </header>
+
+        <div class="stat-block">
+          <span class="stat-label">Time elapsed</span>
+          <span class="stat-value" id="elapsed">00:00</span>
+        </div>
+
+        <div class="stat-block">
+          <div class="stat-row">
+            <span class="stat-label">Neural arousal</span>
+            <span class="stat-mini" id="arousal-pct">—</span>
+          </div>
+          <div class="arousal-track">
+            <div class="arousal-fill" id="arousal-fill"></div>
+          </div>
+        </div>
+
+        <div class="stat-block">
+          <span class="stat-label">Content analyzed</span>
+          <span class="stat-value" id="content-count">0</span>
+          <span class="stat-sub">pieces</span>
+        </div>
+
+        <button class="btn btn-ghost" id="btn-end">End Session</button>
+      </section>
+
+      <!-- ============ VIEW 3 — INTERVENTION ============ -->
+      <section class="view" id="view-alert">
+        <div class="alert-icon" aria-hidden="true">⚠️</div>
+        <h1 class="alert-title">NeuroFlow Alert</h1>
+        <p class="alert-msg" id="alert-msg">
+          You've been in a high-arousal browsing spiral.
+        </p>
+
+        <div class="alert-actions">
+          <button class="btn btn-primary" id="btn-restructure">
+            Restructure My Evening
+          </button>
+          <button class="btn btn-ghost" id="btn-ignore">Ignore</button>
+        </div>
+
+        <!-- Loading + result shown after Restructure -->
+        <div class="restructure-pane" id="restructure-pane" hidden>
+          <div class="spinner" id="restructure-spinner">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="schedule" id="schedule-list"></div>
+        </div>
+      </section>
+
+      <!-- ============ VIEW 4 — SUMMARY ============ -->
+      <section class="view" id="view-summary">
+        <header class="brand brand-sm">
+          <span class="brand-name">Session Summary</span>
+        </header>
+
+        <div class="stat-block">
+          <span class="stat-label">Total session time</span>
+          <span class="stat-value" id="sum-time">—</span>
+        </div>
+
+        <div class="stat-block">
+          <span class="stat-label">Peak arousal moment</span>
+          <span class="stat-value sm" id="sum-peak">—</span>
+        </div>
+
+        <div class="stat-block">
+          <span class="stat-label">Time in arousal zones</span>
+          <div class="zonebar" aria-hidden="true">
+            <div class="zone zone-low" id="zone-low"></div>
+            <div class="zone zone-med" id="zone-med"></div>
+            <div class="zone zone-high" id="zone-high"></div>
+          </div>
+          <div class="zone-legend">
+            <span><i class="dot low"></i>Low</span>
+            <span><i class="dot med"></i>Medium</span>
+            <span><i class="dot high"></i>High</span>
+          </div>
+        </div>
+
+        <div class="verdict" id="verdict">
+          <span class="verdict-icon" id="verdict-icon">✓</span>
+          <span id="verdict-text">No intervention needed</span>
+        </div>
+
+        <button class="btn btn-primary" id="btn-done">Done</button>
+      </section>
+
+      <!-- Connection banner -->
+      <div class="conn-banner" id="conn-banner" hidden>
+        Can't reach NeuroFlow backend
+      </div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

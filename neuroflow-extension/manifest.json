@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "NeuroFlow",
+  "version": "1.0.0",
+  "description": "Detects YouTube doomscrolling spirals from the video's own transcript and protects your evening before you lose it.",
+  "permissions": ["storage", "tabs", "scripting"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["inject.js"],
+      "matches": ["*://*.youtube.com/*"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "NeuroFlow"
+  }
+}
